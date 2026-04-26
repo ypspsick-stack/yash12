@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Pizza Store</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #fff8f0;
+    }
+
+    header {
+        background: #e63946;
+        color: white;
+        padding: 15px;
+        text-align: center;
+    }
+
+    nav {
+        background: #333;
+        padding: 10px;
+        text-align: center;
+    }
+
+    nav a {
+        color: white;
+        margin: 0 15px;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    .hero {
+        background: url('https://images.unsplash.com/photo-1601924582975-7e4c7c7c1c44') center/cover;
+        height: 250px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 30px;
+        font-weight: bold;
+    }
+
+    .menu {
+        padding: 20px;
+        text-align: center;
+    }
+
+    .pizza-card {
+        display: inline-block;
+        background: white;
+        margin: 15px;
+        padding: 15px;
+        border-radius: 10px;
+        width: 200px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    .pizza-card img {
+        width: 100%;
+        border-radius: 10px;
+    }
+
+    button {
+        background: #e63946;
+        color: white;
+        border: none;
+        padding: 10px;
+        margin-top: 10px;
+        cursor: pointer;
+        border-radius: 5px;
+    }
+
+    #cart {
+        position: fixed;
+        right: 0;
+        top: 0;
+        background: #222;
+        color: white;
+        width: 250px;
+        height: 100%;
+        padding: 15px;
+    }
+
+    footer {
+        background: #333;
+        color: white;
+        text-align: center;
+        padding: 10px;
+        margin-top: 20px;
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🍕 Yash Pizza Store</h1>
+</header>
+
+<nav>
+    <a href="#">Home</a>
+    <a href="#">Menu</a>
+    <a href="#">Contact</a>
+</nav>
+
+<div class="hero">
+    Delicious Pizza Delivered Fast!
+</div>
+
+<div class="menu">
+    <h2>Our Menu</h2>
+
+    <div class="pizza-card">
+        <img src="https://images.unsplash.com/photo-1601924582975-7e4c7c7c1c44">
+        <h3>Margherita</h3>
+        <p>₹199</p>
+        <button onclick="addToCart('Margherita',199)">Add</button>
+    </div>
+
+    <div class="pizza-card">
+        <img src="https://images.unsplash.com/photo-1594007654729-407eedc4fe0f">
+        <h3>Pepperoni</h3>
+        <p>₹299</p>
+        <button onclick="addToCart('Pepperoni',299)">Add</button>
+    </div>
+
+    <div class="pizza-card">
+        <img src="https://images.unsplash.com/photo-1548365328-9f547fb0953c">
+        <h3>Veggie</h3>
+        <p>₹249</p>
+        <button onclick="addToCart('Veggie',249)">Add</button>
+    </div>
+
+</div>
+
+<div id="cart">
+    <h2>🛒 Cart</h2>
+    <ul id="cart-items"></ul>
+    <h3>Total: ₹<span id="total">0</span></h3>
+    <button onclick="checkout()">Checkout</button>
+</div>
+
+<footer>
+    © 2026 Yash Pizza Store
+</footer>
+
+<script>
+let total = 0;
+
+function addToCart(name, price) {
+    let list = document.getElementById("cart-items");
+    let item = document.createElement("li");
+    item.innerText = name + " - ₹" + price;
+    list.appendChild(item);
+
+    total += price;
+    document.getElementById("total").innerText = total;
+}
+
+function checkout() {
+    alert("Order placed! Total: ₹" + total);
+}
+</script>
+
+</body>
+</html>
